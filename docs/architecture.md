@@ -1,5 +1,5 @@
 # Architecture
 
-The Rust core exposes explicit scan verdicts. The only planned signature backend is an authorized Bitdefender SDK. Its updater must verify vendor authenticity, enforce rollback protection, and retain the last verified database. Missing or expired definitions must be reported as degraded protection. No unofficial endpoints or proprietary database extraction.
+Generic ScanProvider accepts bounded byte snapshots. ClamAV uses local clamd INSTREAM over loopback TCP. Composite aggregates providers conservatively: detection wins, otherwise incomplete or error prevents a clean verdict. Only ClamAV is wired into CLI today. YARA and other feeds are planned. No paid service is configured.
 
-Future Windows monitoring, quarantine and UI are separate modules. Use least privilege, authenticated local IPC, explicit quarantine consent and reversible recovery. Never disable Defender. Test using harmless fixtures and isolated authorized labs. No kernel driver is currently implemented.
+Trust boundary: clamd TCP is unauthenticated; use a trusted local daemon only. Per-I/O timeouts are not total deadlines. Filesystem path checks remain race-prone. Freshness, update authenticity and rollback policy must be integrated in phase 2. No automatic quarantine, kernel driver or real-time monitoring yet. Keep Defender enabled.
