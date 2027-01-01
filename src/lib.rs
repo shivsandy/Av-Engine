@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 pub mod updates;
 pub mod feeds;
+pub mod livefeeds;
 pub mod intel;
 pub mod store;
 pub mod updater;
