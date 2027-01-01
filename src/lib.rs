@@ -4,6 +4,8 @@ pub mod feeds;
 pub mod intel;
 pub mod store;
 pub mod updater;
+#[cfg(feature = "yara")]
+pub mod yara;
 pub mod hashscan;
 pub mod clamav;
 pub mod composite;
