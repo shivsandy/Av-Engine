@@ -1,5 +1,7 @@
 #![forbid(unsafe_code)]
 pub mod updates;
+pub mod feeds;
+pub mod intel;
 pub mod clamav;
 pub mod composite;
 use std::{fs, io::Read, path::{Path, PathBuf}};
