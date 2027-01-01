@@ -5,3 +5,5 @@ edition = "2021"
 
 [dependencies]
 sha2 = "0.10"
+url = "2"
+ipnet = "2"
