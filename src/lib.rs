@@ -1,11 +1,13 @@
 #![forbid(unsafe_code)]
 pub mod updates;
+pub mod clamav;
+pub mod composite;
 use std::{fs, io::Read, path::{Path, PathBuf}};
 #[derive(Debug, PartialEq, Eq)]
 pub enum Verdict { Clean, Detected(String), Unavailable, Error(String) }
-pub trait BitdefenderProvider { fn scan(&self, data: &[u8]) -> Verdict; }
+pub trait ScanProvider { fn scan(&self, data: &[u8]) -> Verdict; }
 pub struct Unconfigured;
-impl BitdefenderProvider for Unconfigured {
+impl ScanProvider for Unconfigured {
     fn scan(&self, _: &[u8]) -> Verdict { Verdict::Unavailable }
 }
 #[derive(Clone, Copy)]
@@ -20,10 +22,10 @@ fn is_link(m: &fs::Metadata) -> bool {
     }
     m.file_type().is_symlink()
 }
-pub fn scan_file(provider: &dyn BitdefenderProvider, path: &Path) -> Verdict {
+pub fn scan_file(provider: &dyn ScanProvider, path: &Path) -> Verdict {
     scan_bounded(provider, path, Limits::default())
 }
-fn scan_bounded(provider: &dyn BitdefenderProvider, path: &Path, limits: Limits) -> Verdict {
+fn scan_bounded(provider: &dyn ScanProvider, path: &Path, limits: Limits) -> Verdict {
     let result = (|| -> std::io::Result<Vec<u8>> {
         let m = fs::symlink_metadata(path)?;
         if is_link(&m) || !m.is_file() || m.len() > limits.max_bytes as u64 {
@@ -48,7 +50,7 @@ impl Summary {
         match v { Verdict::Clean => self.clean += 1, Verdict::Detected(_) => self.detected += 1, Verdict::Unavailable => self.unavailable += 1, Verdict::Error(_) => self.errors += 1 }
     }
 }
-pub fn scan_tree(provider: &dyn BitdefenderProvider, root: &Path, limits: Limits, mut report: impl FnMut(&Path, &Verdict)) -> Summary {
+pub fn scan_tree(provider: &dyn ScanProvider, root: &Path, limits: Limits, mut report: impl FnMut(&Path, &Verdict)) -> Summary {
     let mut summary = Summary::default();
     let mut pending = vec![(PathBuf::from(root), 0usize)];
     let mut visited = 0usize;
