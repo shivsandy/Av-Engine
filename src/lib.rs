@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+pub mod updates;
 use std::{fs, io::Read, path::{Path, PathBuf}};
 #[derive(Debug, PartialEq, Eq)]
 pub enum Verdict { Clean, Detected(String), Unavailable, Error(String) }
