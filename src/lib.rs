@@ -3,6 +3,7 @@ pub mod updates;
 pub mod feeds;
 pub mod intel;
 pub mod store;
+pub mod updater;
 pub mod hashscan;
 pub mod clamav;
 pub mod composite;
