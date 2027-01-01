@@ -1,4 +1,4 @@
-//! Update scheduling policy. No vendor SDK or network transport is bundled.
+//! Update scheduling policy. No network transport or background scheduler is bundled.
 use std::time::Duration;
 pub const CHECK_INTERVAL: Duration = Duration::from_secs(3600);
 pub const MAX_RETRY: Duration = Duration::from_secs(3600);
@@ -21,7 +21,7 @@ impl UpdatePolicy {
             _ => Health::Stale,
         }
     }
-    /// Call only after the authorized SDK confirms authenticity and freshness.
+    /// Call only after the trusted source adapter confirms authenticity and freshness.
     /// This method is a scheduling input, not a cryptographic verifier.
     pub fn record_verified(&mut self, elapsed: Duration) {
         self.last_verified = Some(elapsed);
