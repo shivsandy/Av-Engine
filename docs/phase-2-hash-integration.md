@@ -1,0 +1,3 @@
+# Hash scanning integration
+
+Run `cargo run -- <file-or-directory> <trusted-indicators.tsv>` to scan against local SHA-256 indicators and ClamAV. TSV format is `sha256` followed by a tab and 64 hexadecimal characters. A match reports detection; a miss delegates to ClamAV, not proof of safety. Only import trusted snapshots. No authentication, freshness verification or live feed downloads are provided. SHA-256 is a matching mechanism, not feed authentication. No automatic updater, SQLite, YARA or remote provider adapter is implemented in this change. CI must be checked before claiming validation.
